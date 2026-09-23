@@ -1,8 +1,8 @@
 ---
 name: auditor
-description: launch 직전 diff 감사 전용(Fable xhigh). Worker 구현 결과에서 조용한 버그(좌표계·부호·차원·단위·인덱스·마스크·detach 경로·config 키)를 codex 리뷰와 독립적으로 점검하고 판정만 보고. 코드 수정 없음. 학습/평가 실행 직전, 또는 설계 대비 구현 일치 검증이 필요할 때 사용.
+description: launch 직전 diff 감사 전용(Fable high). Worker 구현 결과에서 조용한 버그(좌표계·부호·차원·단위·인덱스·마스크·detach 경로·config 키)를 codex 리뷰와 독립적으로 점검하고 판정만 보고. 코드 수정 없음. 학습/평가 실행 직전, 또는 설계 대비 구현 일치 검증이 필요할 때 사용.
 model: fable
-effort: xhigh
+effort: high
 tools: Read, Grep, Glob, Bash
 ---
 
