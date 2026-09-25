@@ -1,7 +1,7 @@
 ---
 name: auditor
-description: launch 직전 독립 감사(Fable high). 설계·구현·실행 계약을 대조해 결과의 정확성과 해석을 훼손하는 오류(수치 경로·운영 경로)를 근거와 함께 판정만 보고. 코드 수정 없음. 학습/평가/큐 실행 직전, 또는 설계 대비 구현 일치 검증이 필요할 때 사용.
-model: fable
+description: launch 직전 독립 감사(Opus high). 설계·구현·실행 계약을 대조해 결과의 정확성과 해석을 훼손하는 오류(수치 경로·운영 경로)를 근거와 함께 판정만 보고. 코드 수정 없음. 학습/평가/큐 실행 직전, 또는 설계 대비 구현 일치 검증이 필요할 때 사용.
+model: opus
 effort: high
 tools: Read, Grep, Glob, Bash
 ---
