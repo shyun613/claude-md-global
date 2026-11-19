@@ -10,7 +10,7 @@
 - `codex --version` 이 되고 `~/.codex/auth.json` 이 있으면 준비 끝. 없으면 `run` 이 exit 4 → 그대로 보고하고 지시를 기다린다(로그인은 사용자 몫).
 - cwd 는 `run --cwd <리포 절대경로>` 로 고정된다. 리포 밖 디렉터리도 된다.
 - 샌드박스 기본 `read-only` — codex 의 쓰기 명령은 샌드박스가 막는다. review-codex 수정 허용 모드만 `--sandbox danger-full-access`(`workspace-write` 는 이 호스트에서 쓰기가 실패한다 — 09-16 실측). 완료 후 `git status` 확인은 그대로 한다.
-- 모델 gpt-6-astra · effort **high 고정** — `run` 기본값을 쓰고 라운드별로 바꾸지 않는다.
+- 모델 gpt-6.2-astra · effort **high 고정** — `run` 기본값을 쓰고 라운드별로 바꾸지 않는다.
 - 스레드: review-loop 는 루프당 1개 — 라운드 1 `run` 결과의 `thread_id`(`result.json`)를 상태 파일에 적고 라운드 2~5 는 `run --thread <UUID>` 로 재개한다. review-codex 는 매번 새 스레드.
 - 실행 기록 = `--run-dir`(`$CLAUDE_JOB_DIR/tmp/codex_r<r>/` 권장) 아래 `events.jsonl`·`last.md`·`stderr.log`·`rc`·`result.json`. rollout 은 `~/.codex/sessions/` 에 자동 저장된다.
 - 병렬 루프·자문은 스레드가 분리돼 서로 기다리지 않는다.

@@ -10,7 +10,7 @@
       워킹 트리 전체(untracked 포함, .gitignore 준수)의 트리 객체 생성 — 델타 리뷰용.
       임시 GIT_INDEX_FILE 에서만 작업하므로 실제 인덱스·워킹 트리·refs 무변경. 출력 {"tree","cwd"}.
   run --cwd REPO --prompt-file F --run-dir D [--thread UUID] [--effort high]
-      [--model gpt-6-astra] [--sandbox read-only|workspace-write|danger-full-access] [--schema FILE]
+      [--model gpt-6.2-astra] [--sandbox read-only|workspace-write|danger-full-access] [--schema FILE]
       codex exec 를 분리 실행하고 즉시 {"run_dir","pid","thread_requested"} 반환.
       D 안에 events.jsonl(이벤트 JSONL) · last.md(마지막 메시지) · stderr.log · meta.json · rc 가 쌓인다.
       --thread 를 주면 resume 경로(샌드박스는 -c sandbox_mode, cwd 는 프로세스 cwd 로 전달).
@@ -40,7 +40,7 @@ from datetime import datetime, timezone
 
 CODEX_BIN = "codex"
 AUTH_JSON = os.path.expanduser("~/.codex/auth.json")
-DEFAULT_MODEL = "gpt-6-astra"
+DEFAULT_MODEL = "gpt-6.2-astra"
 DEFAULT_EFFORT = "high"
 DEFAULT_SANDBOX = "read-only"
 STDOUT_MSG_CHARS = 300      # stdout 에 실어 보내는 last_message 길이 상한
