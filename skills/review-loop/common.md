@@ -5,7 +5,7 @@
 
 ## §A 실행 확인
 
-브리지는 `codex exec`(비대화형)를 호출마다 새 프로세스로 띄운다 — 떠 있는 codex 탭·tmux 세션에 붙지 않고, 만들지도 않는다.
+브리지는 `codex exec`(비대화형)를 호출마다 새 프로세스로 띄운다.
 
 - `codex --version` 이 되고 `~/.codex/auth.json` 이 있으면 준비 끝. 없으면 `run` 이 exit 4 → 그대로 보고하고 지시를 기다린다(로그인은 사용자 몫).
 - cwd 는 `run --cwd <리포 절대경로>` 로 고정된다. 리포 밖 디렉터리도 된다.
@@ -13,7 +13,6 @@
 - 모델 gpt-6.2-astra · effort **high 고정** — `run` 기본값을 쓰고 라운드별로 바꾸지 않는다.
 - 스레드: review-loop 는 루프당 1개 — 라운드 1 `run` 결과의 `thread_id`(`result.json`)를 상태 파일에 적고 라운드 2~5 는 `run --thread <UUID>` 로 재개한다. review-codex 는 매번 새 스레드.
 - 실행 기록 = `--run-dir`(`$CLAUDE_JOB_DIR/tmp/codex_r<r>/` 권장) 아래 `events.jsonl`·`last.md`·`stderr.log`·`rc`·`result.json`. rollout 은 `~/.codex/sessions/` 에 자동 저장된다.
-- 병렬 루프·자문은 스레드가 분리돼 서로 기다리지 않는다.
 
 ## §B 공통 프롬프트 규칙
 
@@ -41,8 +40,6 @@
 - 대기 중 사용자에게 진행 상황을 한 줄로 알려라.
 
 ## §D 드문 경로
-
-아래는 해당 exit 코드가 나올 때만 읽는다.
 
 - **run exit 4**(codex 실행 파일 없음·인증 없음·프롬프트 파일 없음·run-dir 사용됨): 출력 JSON 의 `error` 를 그대로 보고하고 중단.
 - **wait exit 3 누적**: review-codex 1시간, review-loop 2시간을 넘으면 스톨 → `$BRIDGE kill --run-dir <d>` 후 중단 절차.
